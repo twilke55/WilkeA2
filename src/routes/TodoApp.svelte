@@ -1,3 +1,4 @@
+<hr>
 <script>
     let todoItem = $state('');
     let todoList = $state([]);
@@ -6,11 +7,16 @@
         //prevent form destroying page
         event.preventDefault();
 
+        //if statement to prevent null objects from being added to the list
+        if(todoItem != ""){
+
         //add items to list
         todoList = [...todoList, {
             text: todoItem,
             done: false
         }];
+    }
+        //document.createElement('hr');
 
         //clear item from list
         todoItem = '';
@@ -18,8 +24,15 @@
     }
     $inspect(todoList); 
 
+    //remove any item
     function removeItem(index){
         todoList.splice(index,1);
+    }
+
+    //remove done items
+    function removeDone(){
+        todoList = todoList.filter(item => !item.done);
+        
     }
     
 </script>
@@ -27,7 +40,10 @@
 <form onsubmit={addItem}>
     <input type="text" name="todo-item" id="todo-item" bind:value={todoItem}>
     <button type="submit">Add Item</button>
+    
 </form>
+
+<hr>
 
 <div class="todo-list">
     <ul>
@@ -36,15 +52,16 @@
                 <input type="checkbox" bind:checked={item.done}>
                 <span class:done={item.done}>{item.text}</span>
                 <button type="button" onclick={() => removeItem(index)}>x</button>
+                <hr>
             </li>
         {/each}
     </ul>
-
+    <button type="button" onclick={()=> removeDone()}>Clear done items</button>
 </div>
 
 <style>
     .done{
         color:gray;
-        
+        text-decoration: line-through;
     }
 </style>

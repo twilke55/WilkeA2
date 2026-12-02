@@ -3,4 +3,8 @@ body{
     padding: 5vw;
     max-width: 800px;
     font-family: "Zilla Slab", serif;
+    background: rgb(255, 255, 161);
+    h1{
+        font-size: 80px;
+    }
 }
