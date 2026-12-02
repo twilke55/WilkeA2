@@ -34,6 +34,11 @@
         todoList = todoList.filter(item => !item.done);
         
     }
+
+    //remove all items
+    function removeAll(){
+        todoList = "";
+    }
     
 </script>
 
@@ -56,12 +61,16 @@
             </li>
         {/each}
     </ul>
-    <button type="button" onclick={()=> removeDone()}>Clear done items</button>
+    
+    
 </div>
+<button type="button" onclick={()=> removeDone()}>Clear done items</button>
+<button type="button" onclick={()=> removeAll()}>Clear all items</button>
+<hr>
 
 <style>
     .done{
-        color:gray;
+        color:rgb(174, 174, 174);
         text-decoration: line-through;
     }
 </style>
